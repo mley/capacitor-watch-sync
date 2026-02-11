@@ -14,6 +14,9 @@ npx cap sync
 <docgen-index>
 
 * [`pushDataToWatch(...)`](#pushdatatowatch)
+* [`checkWatchStatus()`](#checkwatchstatus)
+* [`openWatchApp()`](#openwatchapp)
+* [Interfaces](#interfaces)
 
 </docgen-index>
 
@@ -31,5 +34,39 @@ pushDataToWatch(data: object) => Promise<void>
 | **`data`** | <code>object</code> |
 
 --------------------
+
+
+### checkWatchStatus()
+
+```typescript
+checkWatchStatus() => Promise<WatchStatus>
+```
+
+**Returns:** <code>Promise&lt;<a href="#watchstatus">WatchStatus</a>&gt;</code>
+
+--------------------
+
+
+### openWatchApp()
+
+```typescript
+openWatchApp() => Promise<void>
+```
+
+Open the Apple Watch app on iOS, so user can install our watch app.
+
+--------------------
+
+
+### Interfaces
+
+
+#### WatchStatus
+
+| Prop                      | Type                 | Description                                  |
+| ------------------------- | -------------------- | -------------------------------------------- |
+| **`isSupported`**         | <code>boolean</code> | if iPhone supports Apple Watch               |
+| **`isPaired`**            | <code>boolean</code> | if iPhone is paired with Apple Watch         |
+| **`isWatchAppInstalled`** | <code>boolean</code> | if our watch app is installed on Apple Watch |
 
 </docgen-api>

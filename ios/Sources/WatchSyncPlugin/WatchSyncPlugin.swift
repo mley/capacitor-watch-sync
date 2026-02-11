@@ -49,7 +49,33 @@ public class WatchSyncPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
         
        
     }
-    
+
+    @objc func checkWatchStatus(_ call: CAPPluginCall) {
+        if WCSession.isSupported() {
+            let session = WCSession.default
+            session.delegate = self
+            session.activate()
+
+            call.resolve([
+                "isSupported": true,
+                "isPaired": session.isPaired,
+                "isWatchAppInstalled": session.isWatchAppInstalled
+            ])
+        } else {
+            call.resolve([
+                "isSupported": false,
+                "isPaired": false,
+                "isWatchAppInstalled": false
+            ])
+        }
+    }
+
+    @objc func openWatchApp(_ call: CAPPluginCall) {
+        if let url = URL(string: "itms-watchs://") {
+            UIApplication.shared.open(url)
+        }
+        call.resolve()
+    }
 
 
     public func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {

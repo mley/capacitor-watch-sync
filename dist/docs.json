@@ -20,11 +20,64 @@
         "docs": "",
         "complexTypes": [],
         "slug": "pushdatatowatch"
+      },
+      {
+        "name": "checkWatchStatus",
+        "signature": "() => Promise<WatchStatus>",
+        "parameters": [],
+        "returns": "Promise<WatchStatus>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [
+          "WatchStatus"
+        ],
+        "slug": "checkwatchstatus"
+      },
+      {
+        "name": "openWatchApp",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Open the Apple Watch app on iOS, so user can install our watch app.",
+        "complexTypes": [],
+        "slug": "openwatchapp"
       }
     ],
     "properties": []
   },
-  "interfaces": [],
+  "interfaces": [
+    {
+      "name": "WatchStatus",
+      "slug": "watchstatus",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isSupported",
+          "tags": [],
+          "docs": "if iPhone supports Apple Watch",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "isPaired",
+          "tags": [],
+          "docs": "if iPhone is paired with Apple Watch",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "isWatchAppInstalled",
+          "tags": [],
+          "docs": "if our watch app is installed on Apple Watch",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    }
+  ],
   "enums": [],
   "typeAliases": [],
   "pluginConfigs": []
