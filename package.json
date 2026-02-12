@@ -1,6 +1,6 @@
 {
   "name": "capacitor-watch-sync",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "description": "Sync data from Capacitor app to Apple Watch app",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",

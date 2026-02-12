@@ -8,7 +8,9 @@ public class WatchSyncPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
     public let jsName = "WatchSync"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "initialize", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "pushDataToWatch", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "pushDataToWatch", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "checkWatchStatus", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openWatchApp", returnType: CAPPluginReturnPromise)
     ]
     
 
@@ -52,23 +54,24 @@ public class WatchSyncPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
 
     @objc func checkWatchStatus(_ call: CAPPluginCall) {
         if WCSession.isSupported() {
-            let session = WCSession.default
-            session.delegate = self
-            session.activate()
-
-            call.resolve([
-                "isSupported": true,
-                "isPaired": session.isPaired,
-                "isWatchAppInstalled": session.isWatchAppInstalled
-            ])
+          let session = WCSession.default
+          session.delegate = self
+          session.activate()
+          
+          call.resolve([
+            "isSupported": true,
+            "isPaired": session.isPaired,
+            "isWatchAppInstalled": session.isWatchAppInstalled
+          ])
         } else {
-            call.resolve([
-                "isSupported": false,
-                "isPaired": false,
-                "isWatchAppInstalled": false
-            ])
+          call.resolve([
+            "isSupported": false,
+            "isPaired": false,
+            "isWatchAppInstalled": false
+          ])
         }
-    }
+      }
+    
 
     @objc func openWatchApp(_ call: CAPPluginCall) {
         if let url = URL(string: "itms-watchs://") {
